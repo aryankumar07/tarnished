@@ -34,7 +34,7 @@ export function ThemeKeyboardHandler() {
         toggleTheme(theme === 'dark' ? 'light' : 'dark');
       }
 
-      if (e.key === 's' || e.key === 'S') {
+      if (e.key === 'e' || e.key === 'E') {
         if (theme === 'sunny') {
           toggleTheme(prevThemeRef.current);
         } else {

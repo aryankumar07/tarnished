@@ -61,7 +61,8 @@ export const BackgroundSelector = ({
           className="fixed inset-0"
           quantity={200}
           ease={50}
-          color={'#000000'}
+          color={theme === 'dark' ? '#ffffff' : '#000000'}
+          backgroundColor={theme === 'dark' ? '#000000' : '#e8e4e0'}
           refresh={false}
         />
       </div>

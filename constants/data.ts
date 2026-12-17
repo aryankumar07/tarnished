@@ -1,4 +1,4 @@
-import { ProjectInfoProps, DropDownProps } from "."
+import { ProjectInfoProps, DropDownProps, GraceDetailsProps } from "."
 
 
 export const ProjectInfo: ProjectInfoProps[] = [
@@ -80,3 +80,11 @@ export const skillInfo: DropDownProps[] = [
   }
 ]
 
+export const graces: GraceDetailsProps[] = [
+  {
+    title: "Aryan Lair",
+    description: "Where it started: my college-era portfolio, preserved exactly as I built it, quirks and all.",
+    liveLink: "https://grace.tarnished.fyi",
+    image: ""
+  }
+]

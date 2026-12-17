@@ -39,7 +39,8 @@ pnpm lint
 │   └── me/               # About page with components in route groups
 ├── components/           # Shared UI and feature components
 ├── hooks/                # Custom React hooks
-├── lib/                  # Utilities (environment detection, background selector)
+├── lib/                  # Utilities (env detection, background picker, legacy Gemini client)
+├── sunny/                # "sunny" theme background (canvas scene, imported by BackgroundSelector)
 ├── utils/                # Helper functions (cn() for Tailwind class merging)
 ├── constants/            # Centralized data and configuration
 └── types/                # TypeScript type definitions
@@ -49,7 +50,7 @@ pnpm lint
 
 **App Router & Route Groups:**
 - Uses Next.js 15 App Router with route groups `(name)` for organizing page-specific components without affecting URL structure
-- Path alias: `@/*` maps to `./src/*` (note: only `/app` lives in `/src`)
+- Path alias: `@/*` maps to `./src/*` (note: only `/app` lives in `/src`); components, hooks, lib, etc. at the repo root are imported by relative path
 - Server and Client components are mixed; client components use `'use client'` directive
 
 **Component Organization:**
@@ -66,6 +67,14 @@ pnpm lint
 - MDX blog posts compiled server-side using `next-mdx-remote/rsc`
 - Blog metadata extracted from frontmatter (title, imgUrl) via `/api/blogs` endpoint
 - Static data (projects, skills, experience) stored in `constants/data.ts` with TypeScript interfaces
+
+**Theming (next-themes):**
+- Themes: `light`, `dark`, and a special `sunny` theme. `ThemeKeyboardHandler` binds `m` (light/dark toggle) and `e` (enter/leave sunny, restoring the previous theme); toggles use the View Transitions API when available.
+- `BackgroundSelector` reads the theme: `sunny` fades in `sunny/index.tsx` over everything and suppresses the idle background.
+
+**AI Chat:**
+- `src/app/api/chat/route.ts` is the live Gemini (`@google/genai`) endpoint; it lazily creates the client and reads `GEMINI_API_KEY` (falls back to `NEXT_PUBLIC_GEMINI_API_KEY`). The UI is `src/app/me/(components)/chatBox.tsx`.
+- `lib/Gemini-clinet.ts` is an older client-side version that embeds a long personal system prompt and appears unused; do not import it into client code (it would expose the key).
 
 **Environment-Specific Behavior:**
 - Background selector uses random backgrounds in production, default in development

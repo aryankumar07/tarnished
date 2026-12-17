@@ -37,6 +37,7 @@ interface ParticlesProps {
   size?: number
   refresh?: boolean
   color?: string
+  backgroundColor?: string
   vx?: number
   vy?: number
 }
@@ -65,6 +66,7 @@ const Particles: React.FC<ParticlesProps> = ({
   size = 0.4,
   refresh = false,
   color = "#ffffff",
+  backgroundColor = "#000000",
   vx = 0,
   vy = 0,
 }) => {
@@ -88,7 +90,7 @@ const Particles: React.FC<ParticlesProps> = ({
     return () => {
       window.removeEventListener("resize", initCanvas)
     }
-  }, [color])
+  }, [color, backgroundColor])
 
   useEffect(() => {
     onMouseMove()
@@ -175,7 +177,8 @@ const Particles: React.FC<ParticlesProps> = ({
       context.current.translate(translateX, translateY)
       context.current.beginPath()
       context.current.arc(x, y, size, 0, 2 * Math.PI)
-      context.current.fillStyle = `rgba(255, 255, 255, ${alpha})`
+      const [r, g, b] = hexToRgb(color)
+      context.current.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`
       context.current.fill()
       context.current.setTransform(dpr, 0, 0, dpr, 0, 0)
 
@@ -187,7 +190,7 @@ const Particles: React.FC<ParticlesProps> = ({
 
   const drawBackground = () => {
     if (context.current) {
-      context.current.fillStyle = 'black'
+      context.current.fillStyle = backgroundColor
       context.current.fillRect(
         0,
         0,

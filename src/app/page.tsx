@@ -11,6 +11,7 @@ import Skills from "../../components/skills"
 import Blogs from "../../components/blogs"
 import Loader from "../../components/loader"
 import toast, { Toaster } from "react-hot-toast"
+import { Grace } from "../../components/grace"
 
 
 gsap.registerPlugin(useGSAP);
@@ -100,6 +101,7 @@ export default function Home() {
               <Projects />
               <Skills />
               <Blogs setIsLoading={setIsLoading} />
+              <Grace />
             </div>
           </div>
         </div>

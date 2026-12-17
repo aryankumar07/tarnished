@@ -16,3 +16,10 @@ export interface ProjectInfoProps {
   Content: string
 }
 
+export interface GraceDetailsProps {
+  title: string;
+  description: string;
+  liveLink: string
+  image: string
+}
+
