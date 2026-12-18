@@ -7,28 +7,28 @@ export const ProjectInfo: ProjectInfoProps[] = [
     Content: 'A cross-platform desktop recording suite (Record, Capture, Annotate) featuring auto-zoom and auto-removing annotations',
     LiveLink: 'https://www.revord.app',
     GithubLink: 'https://github.com/NetMods/Rev-web',
-    image: '/projects/revord.png'
+    image: '/projects/revord.jpg'
   },
   {
     title: 'Drapes',
     Content: 'A dependency free UI library for canvas/Webgl made colourfull and interactive backgrounds for your Web-pages',
     LiveLink: 'https://www.drapes.cc',
     GithubLink: 'https://github.com/NetMods/Drapes-UI',
-    image: '/projects/drapes.png'
+    image: '/projects/drapes.jpg'
   },
   {
     title: 'Jsawn',
     Content: 'A fast, interactive JSON viewer for the terminal. Navigate large JSON documents with vim-style keybindings, collapsible tree nodes, syntax highlighting, search, schema generation, and more',
     LiveLink: 'https://www.jsawn.store/',
     GithubLink: 'https://github.com/aryankumar07/jsawn',
-    image: '/projects/jswan.png'
+    image: '/projects/jswan.jpg'
   },
   {
     title: 'Note-CLI',
     Content: 'A user-friendly, interactive Command-Line Interface (CLI) Tool as an NPM package, enabling users to perform complex tasks through simple terminal commands.',
     LiveLink: 'https://github.com/aryankumar07/note_cli',
     GithubLink: 'https://github.com/aryankumar07/note_cli',
-    image: '/projects/note-cli.png'
+    image: '/projects/note-cli.jpg'
   },
   // {
   //   title: 'PM',
@@ -98,6 +98,6 @@ export const graces: GraceDetailsProps[] = [
     title: "Aryan Lair",
     description: "Where it started: my college-era portfolio, preserved exactly as I built it, quirks and all.",
     liveLink: "https://grace.tarnished.fyi",
-    image: "/graces/aryan-lair.png"
+    image: "/graces/aryan-lair.jpg"
   }
 ]
