@@ -14,12 +14,15 @@ export interface ProjectInfoProps {
   LiveLink?: string;
   GithubLink?: string;
   Content: string
+  /** Preview shown at the cursor on hover (e.g. /projects/revord.png) */
+  image?: string
 }
 
 export interface GraceDetailsProps {
   title: string;
   description: string;
   liveLink: string
-  image: string
+  /** Preview shown at the cursor on hover (e.g. /graces/aryan-lair.png) */
+  image?: string
 }
 
