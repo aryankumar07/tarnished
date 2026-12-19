@@ -1,8 +1,21 @@
 import { graces } from "../constants/data"
+import { useEffect } from "react"
 import LinkPremative from "./link-premative"
 import { HoverImageItem, HoverImageList } from "./hover-image-list"
+import { PreLoadImage } from "../lib/preLoadImage"
 
 export const Grace = () => {
+
+  useEffect(() => {
+    graces.forEach(({ image }) => {
+      if (!image) return
+      PreLoadImage(image).catch((e: Error) => {
+        console.error(e.message)
+      })
+    })
+  }, [])
+
+
   return (
     <div className="flex flex-col justify-start items-start gap-4 select-none w-full">
       <h1 className="text-foreground/50">Previous Grace</h1>

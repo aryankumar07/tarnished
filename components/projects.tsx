@@ -1,10 +1,26 @@
+'use client'
+
 import { ProjectInfo } from "../constants/data"
 import LinkPremative from "./link-premative"
 import SoundComponent from "./soundComponent"
 import { HoverImageItem, HoverImageList } from "./hover-image-list"
+import { useEffect } from "react"
+import { PreLoadImage } from "../lib/preLoadImage"
 
 
 const Projects = () => {
+
+  // Preload from the same data the hover list renders, so the URLs always match
+  useEffect(() => {
+    ProjectInfo.forEach(({ image }) => {
+      if (!image) return
+      PreLoadImage(image).catch((e: Error) => {
+        console.error(e.message)
+      })
+    })
+  }, [])
+
+
   return (
     <div className="flex flex-col gap-4 justify-start items-start select-none">
       <h1 className="text-foreground/50">Projects</h1>
